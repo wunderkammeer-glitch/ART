@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#617d98"/>
+  <path fill="#d3c6a9" d="M0 0h800v220q-160-55-310-15T0 225z"/>
+  <path fill="#5b5148" d="M0 284 170 240l120 54 160-44 145 44 205-48v354H0z"/>
+  <path fill="#9b4938" d="M310 95q81-64 168-9l-44 70-118 7-66-27z"/>
+  <path fill="#6c5542" d="M350 176 467 158l38 208-92 72-118-85z"/>
+  <path fill="#ead4ad" d="M398 177q-38-54-21-102 8-34 38-40 23 22 19 56 6 30 26 72l50 60-40 17-62-62z"/>
+  <path fill="#dfc39b" d="M362 179q-31 60-39 139l72 78 92-37-38-101-31-82z"/>
+  <path fill="#eee0c6" d="M361 193q-65 67-63 165l68 12 43-94 42 101 53-25-36-121-40-40z"/>
+  <path fill="#5d4433" d="M290 355 365 375l-35 147-102 5 31-82-73 69-70-29 111-107z"/>
+  <path fill="#303137" d="M448 352 500 361l-12 130 59 29-22 43-107-53-16-87z"/>
+  <path fill="#282a30" d="M131 325q30-58 83-27l40 93-53 43-79-52zM515 294q40-55 84-5l21 105-75 39-53-54z"/>
+  <path fill="#d9c8a4" d="M80 430q80-22 140 7l30 58-85 22-90-36zm498 24q75-35 151 13l40 70-97-7-80-40z"/>
+  <path fill="#25252a" d="M0 513q170-44 342 4t458-8v91H0z"/>
+  <path fill="#bd5540" d="M397 101 284 80 211 48l36 76 99 34z"/>
+  <path fill="#332b28" d="m394 177 98-132 13 3-75 141z"/>
+  <image href="https://commons.wikimedia.org/wiki/Special:FilePath/Eug%C3%A8ne_Delacroix_-_La_libert%C3%A9_guidant_le_peuple.jpg" width="800" height="600" preserveAspectRatio="xMidYMid slice"/>
+</svg>

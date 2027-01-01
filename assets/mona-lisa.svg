@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#61746a"/>
+  <path fill="#83927b" d="M0 210 130 150 235 197 346 118 510 204 625 141 800 195v190H0z"/>
+  <path fill="#33433d" d="M0 350 150 280l150 60 155-84 172 91 173-70v170H0z"/>
+  <path fill="#8e673b" d="M0 422q160-70 290 2t510-12v188H0z"/>
+  <ellipse cx="400" cy="225" rx="148" ry="190" fill="#291b18"/>
+  <path fill="#b7834d" d="M285 202q12-113 115-118 109 10 118 116l-24 90H303z"/>
+  <path fill="#d2a66b" d="M320 217q6-84 80-96 78 8 84 96l-14 85-68 45-71-46z"/>
+  <path fill="#201715" d="M286 205q28-135 113-135 97 0 119 133l-32-57-35-44-94 5-47 46z"/>
+  <path fill="#2b201d" d="M286 210q-45 138 20 272l81-71-44-68-5-148zm229 0q46 141-13 270l-78-67 43-71 4-145z"/>
+  <path fill="#e0bd87" d="M348 302q52 36 105 0l38 106-80 44-95-44z"/>
+  <path fill="#9a7049" d="M292 399q-82 54-53 132 81-2 170-38l50 39q74 17 108-38-31-92-93-106l-76 54z"/>
+  <path fill="none" stroke="#dfbc83" stroke-width="11" d="M265 461q82 25 144 50m-131-75q81 28 147 62m-125-92q72 32 136 73m103-32q-43 29-85 47"/>
+  <path fill="none" stroke="#271918" stroke-width="4" d="M363 224q19-9 38 0m31 0q19-9 38 0"/>
+  <path fill="none" stroke="#60402c" stroke-width="5" d="M382 270q21 12 44 0m-47 42q27 22 58 0"/>
+  <image href="https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg" width="800" height="600" preserveAspectRatio="xMidYMid slice"/>
+</svg>

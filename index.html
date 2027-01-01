@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#14080b">
+  <title>ليلة في اللوفر — ثيو وسلمى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--ink:#f3e9d8;--gold:#d6b26c;--wine:#14080b;--glass:rgba(20,8,11,.78)}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html,body{width:100%;height:100%;overflow:hidden;background:var(--wine);color:var(--ink);font-family:Tajawal,system-ui,sans-serif}
+    canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+    button{font:500 14px Tajawal,system-ui,sans-serif;color:var(--ink);background:rgba(20,8,11,.72);border:1px solid rgba(214,178,108,.5);border-radius:99px;padding:9px 14px;backdrop-filter:blur(8px);cursor:pointer}
+    button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    button:disabled{opacity:.45;cursor:not-allowed}
+    .ui{position:fixed;z-index:2;user-select:none;-webkit-user-select:none}
+    #top{top:calc(env(safe-area-inset-top) + 10px);inset-inline:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    #top h1{font:700 20px Amiri,serif;text-shadow:0 2px 8px #000}
+    #top .row{display:flex;gap:6px;align-items:center}
+    #role{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid rgba(214,178,108,.45);background:rgba(214,178,108,.16)}
+    #progress{position:fixed;top:calc(env(safe-area-inset-top) + 64px);left:50%;transform:translateX(-50%);padding:7px 14px;border:1px solid rgba(214,178,108,.32);border-radius:99px;background:var(--glass);font-size:13px;white-space:nowrap}
+    #joy{left:18px;bottom:calc(env(safe-area-inset-bottom) + 22px);width:118px;height:118px;border-radius:50%;background:rgba(20,8,11,.38);border:1px solid rgba(214,178,108,.42);touch-action:none}
+    #knob{position:absolute;left:36px;top:36px;width:44px;height:44px;border-radius:50%;background:rgba(214,178,108,.75);box-shadow:0 0 20px rgba(214,178,108,.35);pointer-events:none}
+    #interact{right:20px;bottom:calc(env(safe-area-inset-bottom) + 34px);width:76px;height:76px;border-color:rgba(214,178,108,.7);background:rgba(94,45,24,.72);font-size:14px}
+    #hint{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 134px);left:50%;transform:translateX(-50%);max-width:min(90vw,460px);padding:8px 14px;border-radius:14px;background:var(--glass);border:1px solid rgba(214,178,108,.25);font-size:13px;text-align:center;pointer-events:none;transition:opacity .2s}
+    #panel,#welcome{position:fixed;z-index:5;inset:0;display:grid;place-items:center;padding:18px;background:rgba(8,3,5,.78);backdrop-filter:blur(8px)}
+    #panel[hidden],#welcome[hidden]{display:none}
+    .card{width:min(92vw,760px);max-height:min(88vh,820px);overflow:auto;border:1px solid rgba(214,178,108,.52);border-radius:22px;background:linear-gradient(145deg,#2b1517,#100709);box-shadow:0 22px 90px #000;padding:clamp(16px,4vw,30px)}
+    .card h2{font:700 clamp(23px,4vw,34px) Amiri,serif;color:#f3ddb0;margin-bottom:4px}
+    .card .artist{color:#d7c7a8;margin-bottom:15px}
+    .art{display:block;width:100%;height:min(48vh,450px);object-fit:contain;background:#0b0506;border-radius:12px;border:1px solid rgba(214,178,108,.25)}
+    .card p{line-height:1.8;margin:14px 0 20px;color:#e6dac5}
+    .card-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    #welcome .card{max-width:560px;text-align:center}
+    #welcome h2{font-size:36px}
+    #welcome p{line-height:1.9;color:#e6dac5;margin:10px auto 20px;max-width:430px}
+    #welcome .small{font-size:12px;color:#c9b999;margin-top:15px}
+    @media(max-width:600px){#top h1{font-size:17px}#top button{padding:8px 11px;font-size:12px}#role{display:none}#progress{top:calc(env(safe-area-inset-top) + 52px)}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <canvas id="c" aria-label="ممر فني تفاعلي في متحف اللوفر"></canvas>
+  <header id="top" class="ui">
+    <h1>ليلة في اللوفر</h1>
+    <div class="row">
+      <span id="role">تلعب الآن: ثيو</span>
+      <button id="swap" type="button" aria-label="تبديل الشخصية">ثيو / سلمى</button>
+      <button id="sound" type="button" aria-pressed="false">♪ الموسيقى</button>
+    </div>
+  </header>
+  <div id="progress" class="ui">اللوحات المكتشفة: <b id="count">0</b> / 5</div>
+  <div id="joy" class="ui" role="application" aria-label="عصا التحكم"><div id="knob"></div></div>
+  <button id="interact" class="ui" type="button" aria-label="افحص اللوحة القريبة">افحص</button>
+  <div id="hint" class="ui">تحرك لاستكشاف القاعة، واقترب من لوحة ثم اضغط «افحص»</div>
+
+  <section id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="card">
+      <h2 id="welcome-title">ليلة في اللوفر</h2>
+      <p>حين يهدأ المتحف، تبدأ جولة صغيرة بين خمس حكايات فنية. تجوّل في القاعة، اقترب من اللوحات وافتحها لتعرف قصتها.</p>
+      <button id="start" type="button">ابدأ الجولة</button>
+      <p class="small">استخدم الأسهم أو WASD، أو عصا التحكم على الشاشة. اضغط «افحص» قرب أي لوحة.</p>
+    </div>
+  </section>
+
+  <section id="panel" role="dialog" aria-modal="true" aria-labelledby="art-title" hidden>
+    <article class="card">
+      <h2 id="art-title"></h2>
+      <div id="artist" class="artist"></div>
+      <img id="art-image" class="art" alt="" loading="eager">
+      <p id="story"></p>
+      <div class="card-actions">
+        <button id="close" type="button">العودة إلى الجولة</button>
+        <span id="art-index"></span>
+      </div>
+    </article>
+  </section>
+
+  <audio id="music" src="assets/music.m4a" preload="none" loop></audio>
+  <script>
+    (() => {
+      const canvas = document.querySelector("#c");
+      const ctx = canvas.getContext("2d");
+      const joy = document.querySelector("#joy");
+      const knob = document.querySelector("#knob");
+      const hint = document.querySelector("#hint");
+      const panel = document.querySelector("#panel");
+      const music = document.querySelector("#music");
+      const artworks = [
+        {title:"الموناليزا",artist:"ليوناردو دا فينشي — نحو 1503–1519",image:"assets/mona-lisa.svg",story:"ابتسامة هادئة، ونظرة تبدو كأنها تتبع الزائر. رسم ليوناردو هذه اللوحة على لوح من الحور، وظلت أشهر صور عصر النهضة."},
+        {title:"الحرية تقود الشعب",artist:"أوجين ديلاكروا — 1830",image:"assets/liberty-leading-the-people.svg",story:"رفع ديلاكروا الحرية رمزًا يقود الناس في شوارع باريس. تجمع اللوحة بين حدث تاريخي وشخصية رمزية صارت من أشهر صور الثورة."},
+        {title:"طوف ميدوسا",artist:"تيودور جيريكو — 1818–1819",image:"assets/raft-of-the-medusa.svg",story:"استلهم جيريكو اللوحة من حادثة غرق سفينة ميدوسا، وصوّر لحظة يلوح فيها الناجون بسفينة بعيدة في الأفق."},
+        {title:"عرس قانا",artist:"باولو فيرونيزي — 1563",image:"assets/wedding-at-cana.svg",story:"مشهد احتفالي واسع يزاحم فيه أكثر من مئة ضيف شرفةً وقاعةً مفتوحتين على السماء. إنها أكبر لوحة في متحف اللوفر."},
+        {title:"تتويج نابليون",artist:"جاك لوي دافيد — 1805–1807",image:"assets/coronation-of-napoleon.svg",story:"سجّل دافيد مراسم تتويج نابليون في كاتدرائية نوتردام. امتلأت اللوحة بتفاصيل الحفل وشخصياته، وصارت صورة رسمية لعهد جديد."}
+      ];
+      const pictures = artworks.map((art) => {
+        const image = new Image();
+        image.src = art.image;
+        return image;
+      });
+      const world = {width:3400,height:640};
+      const player = {x:180,y:320,r:16,speed:230};
+      const input = {x:0,y:0};
+      const keys = new Set();
+      const visited = new Set();
+      let activeIndex = -1;
+      let lastTime = 0;
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let role = "ثيو";
+      let joyPointer = null;
+      const artPositions = artworks.map((_, i) => ({
+        x:430 + i * 620,
+        y:i % 2 === 0 ? 135 : world.height - 135
+      }));
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function roundedRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+      }
+
+      function draw() {
+        const cameraX = Math.max(0, Math.min(world.width - width, player.x - width / 2));
+        const cameraY = Math.max(0, Math.min(world.height - height, player.y - height / 2));
+        const wall = ctx.createLinearGradient(0, 0, 0, height);
+        wall.addColorStop(0, "#29181a");
+        wall.addColorStop(.47, "#492a24");
+        wall.addColorStop(.49, "#211114");
+        wall.addColorStop(1, "#10090b");
+        ctx.fillStyle = wall;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.save();
+        ctx.translate(-cameraX, -cameraY);
+        ctx.fillStyle = "#251416";
+        ctx.fillRect(0, 205, world.width, 230);
+        ctx.fillStyle = "rgba(214,178,108,.15)";
+        ctx.fillRect(0, 201, world.width, 5);
+        ctx.fillRect(0, 434, world.width, 5);
+        for (let x = 0; x < world.width; x += 150) {
+          ctx.strokeStyle = "rgba(214,178,108,.07)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x, 438);
+          ctx.lineTo(x - 50, world.height);
+          ctx.stroke();
+        }
+        for (let x = 100; x < world.width; x += 310) {
+          const glow = ctx.createRadialGradient(x, 95, 8, x, 95, 115);
+          glow.addColorStop(0, "rgba(250,207,123,.22)");
+          glow.addColorStop(1, "rgba(250,207,123,0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(x - 120, 15, 240, 200);
+          ctx.fillStyle = "#b18b55";
+          ctx.fillRect(x - 21, 24, 42, 4);
+          ctx.fillRect(x - 12, 28, 24, 22);
+        }
+        artPositions.forEach((pos, i) => {
+          const artX = pos.x - 91;
+          const artY = pos.y - 70;
+          ctx.shadowColor = "#000";
+          ctx.shadowBlur = 20;
+          ctx.fillStyle = "#b68e4e";
+          roundedRect(artX - 11, artY - 11, 204, 162, 8);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = "#352019";
+          ctx.fillRect(artX - 5, artY - 5, 192, 150);
+          if (pictures[i].complete && pictures[i].naturalWidth) {
+            ctx.drawImage(pictures[i], artX, artY, 182, 140);
+          } else {
+            const palette = ["#61502d","#63758b","#544337","#6d6350","#594332"];
+            ctx.fillStyle = palette[i];
+            ctx.fillRect(artX, artY, 182, 140);
+            ctx.fillStyle = "rgba(22,12,12,.4)";
+            ctx.fillRect(artX, artY + 93, 182, 47);
+            ctx.fillStyle = "#ead39d";
+            ctx.font = "16px Amiri,serif";
+            ctx.textAlign = "center";
+            ctx.fillText(artworks[i].title, pos.x, artY + 122);
+          }
+          ctx.fillStyle = "rgba(20,8,11,.78)";
+          ctx.fillRect(artX, artY + 144, 182, 22);
+          ctx.fillStyle = "#f3e9d8";
+          ctx.font = "12px Tajawal,sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(artworks[i].title, pos.x, artY + 159);
+          if (visited.has(i)) {
+            ctx.fillStyle = "#e2bf75";
+            ctx.beginPath();
+            ctx.arc(pos.x + 77, artY - 3, 9, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+        const playerGlow = ctx.createRadialGradient(player.x, player.y, 4, player.x, player.y, 60);
+        playerGlow.addColorStop(0, "rgba(255,220,157,.38)");
+        playerGlow.addColorStop(1, "rgba(255,220,157,0)");
+        ctx.fillStyle = playerGlow;
+        ctx.beginPath();
+        ctx.arc(player.x, player.y, 60, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#f5d894";
+        ctx.beginPath();
+        ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#382018";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.fillStyle = "#f3e9d8";
+        ctx.font = "13px Tajawal,sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(role, player.x, player.y - 26);
+        ctx.restore();
+
+        const nearest = nearestArtwork();
+        const closeEnough = nearest && nearest.distance < 155;
+        document.querySelector("#interact").disabled = !closeEnough;
+        hint.textContent = closeEnough
+          ? `اقتربت من «${artworks[nearest.index].title}» — اضغط «افحص»`
+          : "تحرك لاستكشاف القاعة، واقترب من لوحة ثم اضغط «افحص»";
+        hint.style.opacity = closeEnough ? "1" : ".72";
+      }
+
+      function nearestArtwork() {
+        let nearest = null;
+        artPositions.forEach((pos, index) => {
+          const distance = Math.hypot(pos.x - player.x, pos.y - player.y);
+          if (!nearest || distance < nearest.distance) nearest = {index, distance};
+        });
+        return nearest;
+      }
+
+      function inspect() {
+        const nearest = nearestArtwork();
+        if (!nearest || nearest.distance >= 155) return;
+        const art = artworks[nearest.index];
+        activeIndex = nearest.index;
+        visited.add(activeIndex);
+        document.querySelector("#count").textContent = String(visited.size);
+        document.querySelector("#art-title").textContent = art.title;
+        document.querySelector("#artist").textContent = art.artist;
+        document.querySelector("#art-image").src = art.image;
+        document.querySelector("#art-image").alt = `${art.title} — ${art.artist}`;
+        document.querySelector("#story").textContent = art.story;
+        document.querySelector("#art-index").textContent = `${activeIndex + 1} / ${artworks.length}`;
+        panel.hidden = false;
+        document.querySelector("#close").focus();
+      }
+
+      function closePanel() {
+        panel.hidden = true;
+        canvas.focus?.();
+      }
+
+      function update(now) {
+        const dt = Math.min((now - lastTime) / 1000 || 0, .04);
+        lastTime = now;
+        let dx = input.x;
+        let dy = input.y;
+        if (keys.has("ArrowLeft") || keys.has("a")) dx -= 1;
+        if (keys.has("ArrowRight") || keys.has("d")) dx += 1;
+        if (keys.has("ArrowUp") || keys.has("w")) dy -= 1;
+        if (keys.has("ArrowDown") || keys.has("s")) dy += 1;
+        const length = Math.hypot(dx, dy) || 1;
+        player.x = Math.max(35, Math.min(world.width - 35, player.x + dx / length * player.speed * dt));
+        player.y = Math.max(260, Math.min(world.height - 40, player.y + dy / length * player.speed * dt));
+        if (panel.hidden && document.querySelector("#welcome").hidden) draw();
+        requestAnimationFrame(update);
+      }
+
+      function updateJoystick(event) {
+        const rect = joy.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const max = rect.width * .34;
+        let x = event.clientX - cx;
+        let y = event.clientY - cy;
+        const distance = Math.hypot(x, y);
+        if (distance > max) {
+          x = x / distance * max;
+          y = y / distance * max;
+        }
+        knob.style.transform = `translate(${x}px,${y}px)`;
+        input.x = x / max;
+        input.y = y / max;
+      }
+
+      window.addEventListener("resize", resize);
+      window.addEventListener("keydown", (event) => {
+        const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+        if (["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(key)) event.preventDefault();
+        if (key === " " || key === "Enter") {
+          if (!panel.hidden) closePanel();
+          else if (document.querySelector("#welcome").hidden) inspect();
+        }
+        keys.add(key);
+        if (key === "Escape" && !panel.hidden) closePanel();
+      });
+      window.addEventListener("keyup", (event) => keys.delete(event.key.length === 1 ? event.key.toLowerCase() : event.key));
+      window.addEventListener("blur", () => keys.clear());
+      joy.addEventListener("pointerdown", (event) => {
+        joyPointer = event.pointerId;
+        joy.setPointerCapture(joyPointer);
+        updateJoystick(event);
+      });
+      joy.addEventListener("pointermove", (event) => {
+        if (event.pointerId === joyPointer) updateJoystick(event);
+      });
+      function resetJoystick(event) {
+        if (event.pointerId !== joyPointer) return;
+        joyPointer = null;
+        input.x = 0;
+        input.y = 0;
+        knob.style.transform = "translate(0,0)";
+      }
+      joy.addEventListener("pointerup", resetJoystick);
+      joy.addEventListener("pointercancel", resetJoystick);
+      document.querySelector("#interact").addEventListener("click", inspect);
+      document.querySelector("#close").addEventListener("click", closePanel);
+      document.querySelector("#panel").addEventListener("click", (event) => {
+        if (event.target === panel) closePanel();
+      });
+      document.querySelector("#start").addEventListener("click", () => {
+        document.querySelector("#welcome").hidden = true;
+        draw();
+      });
+      document.querySelector("#swap").addEventListener("click", () => {
+        role = role === "ثيو" ? "سلمى" : "ثيو";
+        document.querySelector("#role").textContent = `تلعب الآن: ${role}`;
+      });
+      document.querySelector("#sound").addEventListener("click", async (event) => {
+        const button = event.currentTarget;
+        if (music.paused) {
+          try {
+            await music.play();
+            button.textContent = "♫ إيقاف الموسيقى";
+            button.setAttribute("aria-pressed", "true");
+          } catch (error) {
+            button.textContent = "تعذر تشغيل الموسيقى";
+            console.error("تعذر تشغيل ملف الموسيقى:", error);
+          }
+        } else {
+          music.pause();
+          button.textContent = "♪ الموسيقى";
+          button.setAttribute("aria-pressed", "false");
+        }
+      });
+
+      resize();
+      draw();
+      requestAnimationFrame(update);
+    })();
+  </script>
+</body>
+</html>

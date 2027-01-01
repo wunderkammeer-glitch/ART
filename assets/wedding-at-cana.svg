@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#91a9bc"/>
+  <path fill="#d6d0bd" d="M0 0h800v212H0z"/>
+  <path fill="#655344" d="M0 0h118v600H0zm682 0h118v600H682z"/>
+  <path fill="#d9c4a0" d="M115 0h63v430h-63zm506 0h63v430h-63z"/>
+  <path fill="#74604b" d="M177 0h20v435h-20zm424 0h20v435h-20z"/>
+  <path fill="#e7dcc5" d="M0 414h800v32H0z"/>
+  <path fill="#af8b54" d="M0 446h800v154H0z"/>
+  <path fill="#543c2f" d="M0 482h800v15H0z"/>
+  <g fill="#544237">
+    <path d="M137 352h48v75h-48zm86-38h45v112h-45zm80 20h52v99h-52zm84-42h51v140h-51zm81 32h46v108h-46zm75-30h49v137h-49zm80 45h47v91h-47z"/>
+  </g>
+  <g fill="#bb7f46">
+    <circle cx="159" cy="342" r="21"/><circle cx="246" cy="300" r="21"/><circle cx="329" cy="322" r="22"/>
+    <circle cx="432" cy="276" r="22"/><circle cx="511" cy="304" r="20"/><circle cx="607" cy="282" r="22"/><circle cx="700" cy="327" r="20"/>
+  </g>
+  <g fill="#ded0b6">
+    <path d="M131 368h56v13h-56zm87-38h59v13h-59zm79 21h62v13h-62zm107-54h57v13h-57zm77 30h58v13h-58zm99-28h61v13h-61zm91 45h56v13h-56z"/>
+  </g>
+  <path fill="#3d3029" d="M0 542q153-58 313-5t487-5v68H0z"/>
+  <g fill="#b58b56">
+    <circle cx="90" cy="508" r="26"/><circle cx="181" cy="523" r="27"/><circle cx="276" cy="503" r="28"/>
+    <circle cx="380" cy="524" r="27"/><circle cx="483" cy="502" r="29"/><circle cx="585" cy="519" r="28"/><circle cx="702" cy="502" r="29"/>
+  </g>
+  <image href="https://commons.wikimedia.org/wiki/Special:FilePath/Paolo_Veronese_008.jpg" width="800" height="600" preserveAspectRatio="xMidYMid slice"/>
+</svg>

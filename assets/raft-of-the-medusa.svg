@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#363b3b"/><stop offset=".65" stop-color="#a18a6b"/><stop offset="1" stop-color="#50443b"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <path fill="#30343a" d="M0 112 180 57 336 100 480 39 800 126v126H0z"/>
+  <path fill="#6b5d4c" d="M0 360q115-45 222-13t224-1q181-39 354 12v242H0z"/>
+  <path fill="#382f2a" d="M92 366 390 300l297 68-77 150-390 4z"/>
+  <path fill="#725d42" d="m108 391 274-58 274 52-80 31-415 10z"/>
+  <path fill="#bc9e72" d="m248 333 79-23 29 54-61 49-58-29zm125-59 48-10 41 53-62 38-44-38zm106 88 73-33 46 48-51 57-66-31z"/>
+  <path fill="#d1b28a" d="M307 279q20-43 51-23l28 39-32 28-44-10zm96-36q18-35 44-12l30 46-45 20-35-24z"/>
+  <path fill="#44372e" d="M226 362q12-62 47-58l26 54-20 66-52-12zm195-70q19-63 50-39l26 58-36 54-49-28zm114 43q24-51 56-30l30 68-40 38-45-31z"/>
+  <path fill="#d6b98d" d="M224 354q44-33 83 1l31 55-38 32-91-25zm230-44q38-36 74-3l42 51-45 36-72-33z"/>
+  <path fill="#302a28" d="M356 276 440 85 448 85 393 293z"/>
+  <path fill="#514536" d="m378 151 151-83 73 58-123 21-75 35z"/>
+  <path fill="#e0c391" d="M472 159q18-37 45-12l21 49-43 10-25-24z"/>
+  <path fill="#2c2b2b" d="M0 494q190-37 364 21t436-22v107H0z"/>
+  <path fill="#ddc59d" d="M105 477q41-13 73 4l37 19-48 16-69-12zm468-1q47-26 84 0l40 27-63 14-58-22z"/>
+  <image href="https://commons.wikimedia.org/wiki/Special:FilePath/The_Raft_of_the_Medusa,_by_Th%C3%A9odore_G%C3%A9ricault.jpg" width="800" height="600" preserveAspectRatio="xMidYMid slice"/>
+</svg>

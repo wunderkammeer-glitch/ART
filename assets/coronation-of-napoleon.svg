@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#443328"/>
+  <path fill="#1e1715" d="M100 0h600v292H100z"/>
+  <path fill="#a58a5d" d="M142 0h18v293h-18zm106 0h18v293h-18zm110 0h18v293h-18zm110 0h18v293h-18zm110 0h18v293h-18z"/>
+  <path fill="#382821" d="M0 0h110v600H0zm700 0h100v600H700z"/>
+  <path fill="#c4a56c" d="M194 107q205-120 411 0v34q-205-107-411 0z"/>
+  <path fill="#d5c4a0" d="M238 193q166-91 325 0v93H238z"/>
+  <path fill="#e3d2ac" d="M291 181q108-76 216 0v119H291z"/>
+  <path fill="#d4b77d" d="M347 178q47-49 94 0v61h-94z"/>
+  <path fill="#d9c7a3" d="M332 237h128v94H332z"/>
+  <path fill="#a33d2f" d="M299 326q51-49 103-22l52 111-94 107-111-69z"/>
+  <path fill="#c9b18b" d="M367 311q49-39 88-3l33 101-68 47-72-58z"/>
+  <path fill="#d8c7a4" d="M414 365q117-18 167 62l-45 37q-53-54-140-39z"/>
+  <path fill="#b28e52" d="M366 200q26-34 52 0l-6 15h-39z"/>
+  <path fill="#ead8b0" d="M379 181h39v9h-39zm-9 14h56v8h-56z"/>
+  <g fill="#46372e">
+    <circle cx="188" cy="348" r="24"/><circle cx="247" cy="377" r="21"/><circle cx="543" cy="345" r="23"/>
+    <circle cx="604" cy="369" r="24"/><circle cx="662" cy="340" r="21"/>
+  </g>
+  <g fill="#e6d4ad">
+    <path d="M166 374h44v96h-44zm58 22h48v91h-48zm300-24h44v103h-44zm57 17h48v93h-48zm59-23h44v106h-44z"/>
+  </g>
+  <path fill="#321f1c" d="M0 486q167-58 324 0t476-10v124H0z"/>
+  <path fill="#b18b55" d="M0 573h800v27H0z"/>
+  <image href="https://commons.wikimedia.org/wiki/Special:FilePath/Jacques-Louis_David_-_The_Coronation_of_Napoleon.jpg" width="800" height="600" preserveAspectRatio="xMidYMid slice"/>
+</svg>
